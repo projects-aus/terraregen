@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Greenhouse Monitoring</title>
+    <link rel="stylesheet" href="/static/homepage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/monitor">MONITOR</a>
+        <a href="/resources">RESOURCES</a>
+    </nav>
+    <div class="container">
+        <h1>Monitor</h1>
+        <div class="grid">
+            <div class="box temperature">
+                <p>Temperature</p>
+                <div class="content">
+                    <img src="{{ url_for('static', filename='temp2.png') }}" alt="Temperature Icon">
+                    <span id="temp-value" style="font-size: 50px;">25°C</span>
+                </div>
+                <div class="temp-bar-container">
+                    <div class="temp-bar"></div>
+                </div>
+            </div>
+            <div class="box humidity">
+                <p>Humidity</p>
+                <div class="content">
+                    <img src="{{ url_for('static', filename='humidity.png') }}" alt="Humidity Icon">
+                    <span id="humidity-value" style="font-size: 50px;">50%</span>
+                </div>
+                <div class="humidity-bar-container">
+                    <div class="humidity-bar"></div>
+                </div>
+            </div>
+            <div class="box light">
+                <p>Light Intensity</p>
+                <div class="content">
+                    <img src="{{ url_for('static', filename='light.png') }}" alt="Light Icon">
+                    <span id="light-value" style="font-size: 50px;">0%</span>
+                </div>
+                <div class="light-bar-container">
+                    <div class="light-bar" id="light-bar"></div>
+                </div>
+            </div>
+            <div class="box density">
+                <p>Density</p>
+                <div class="content">
+                    <img src="{{ url_for('static', filename='density.png') }}" alt="Density Icon">
+                    <span id="density-value" style="font-size: 50px;">0%</span>
+                </div>
+                <div class="density-bar-container">
+                    <div class="density-bar" id="density-bar"></div>
+                </div>
+            </div>
+            <div class="box mist">
+                <p>Mist</p>
+                <div class="content">
+                    <img src="{{ url_for('static', filename='mist.png') }}" alt="Mist Icon">
+                    <label class="switch">
+                        <input type="checkbox" id="toggle">
+                        <span class="slider"></span>
+                        <span class="switch-label off">OFF</span>
+                        <span class="switch-label on">ON</span>
+                    </label>
+                </div>
+            </div>
+            <div class="box fan">
+                <p>Fan</p>
+                <div class="content">
+                    <img src="{{ url_for('static', filename='fan-16.png') }}" alt="Fan Icon">
+                    <label class="switch">
+                        <input type="checkbox" id="fan-toggle">
+                        <span class="slider round"></span>
+                        <span class="switch-label off">OFF</span>
+                        <span class="switch-label on">ON</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='monitor.js') }}"></script>
+    <script>
+        // Function to periodically fetch the density value and update the display
+        function updateDensity() {
+            $.getJSON('/get_density', function(data) {
+                // Update the density percentage on the page
+                $('#density-value').text(data.density.toFixed(2) + '%');
+                // Update the density bar width
+                const densityPercent = data.density;
+                $('#density-bar').css('width', densityPercent + '%');
+            });
+        }
+        // Call updateDensity every 1 second
+        setInterval(updateDensity, 1000);
+    </script>
+</body>
+</html>

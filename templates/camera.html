@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Density Monitoring</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='camera.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Live Crop Density Monitor 🌱</h1>
+        <div class="video-feed">
+            <img src="{{ url_for('video_feed') }}" alt="Crop Density Video Feed">
+        </div>
+        <a href="{{ url_for('home') }}" class="button"> Back to Home</a>
+    </div>
+</body>
+</html>
